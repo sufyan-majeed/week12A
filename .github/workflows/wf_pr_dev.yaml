@@ -1,0 +1,24 @@
+name: wf_dev_pr
+on: 
+  pull_request:
+    branches:
+      - develop
+jobs:
+  pr_dev_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome Step
+        run: echo "Welcome to Github Actions"
+      - name: Job 1 Second Step
+        run: echo "This is Step 2 of Job 1"
+  second_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Repo
+        uses: actions/checkout@v6
+      - name: See Branches
+        run: git branch
+      - name: Git and Node Version
+        run: 
+          git --version
+          node --version
